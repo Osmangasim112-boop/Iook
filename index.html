@@ -3,304 +3,672 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>look — عالم الشباب للتسوق</title>
+  <title>LOOK // المستقبل للتجارة والصفحات الخاصة</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --neon-green: #00ff9d;
+      --neon-cyan: #00e5ff;
+      --neon-purple: #9d4edd;
+      --neon-red: #ff2a5f;
+    }
     * { font-family: 'Cairo', sans-serif; box-sizing: border-box; }
+    .cyber-font { font-family: 'Orbitron', 'Cairo', sans-serif; letter-spacing: 0.04em; }
+
     body {
-      background: radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.16), transparent 35%),
-                  radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.16), transparent 40%),
-                  radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.16), transparent 45%),
-                  #06080f;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(0, 255, 157, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(0, 229, 255, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(157, 78, 221, 0.16), transparent 45%),
+        #04060c;
       color: #f8fafc;
       min-height: 100vh;
+      overflow-x: hidden;
     }
-    .glass {
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+
+    .cyber-grid {
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 157, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
     }
-    .glass-strong {
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+
+    .glass-futuristic {
+      background: linear-gradient(145deg, rgba(13, 20, 38, 0.78), rgba(7, 11, 22, 0.88));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
-    .aurora-btn {
-      background: linear-gradient(135deg, #10b981, #06b6d4, #6366f1);
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+
+    .glass-futuristic:hover {
+      border-color: rgba(0, 255, 157, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 255, 157, 0.12), 0 0 18px rgba(0, 229, 255, 0.12);
     }
-    .aurora-btn:hover { filter: brightness(1.08); }
+
+    .neon-btn {
+      background: linear-gradient(135deg, #00ff9d 0%, #00e5ff 55%, #7b2cbf 100%);
+      color: #041014;
+      font-weight: 800;
+      box-shadow: 0 0 20px rgba(0, 255, 157, 0.28), 0 0 32px rgba(0, 229, 255, 0.18);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .neon-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .pulse-dot {
+      box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.75);
+      animation: pulseNeon 1.8s infinite;
+    }
+    @keyframes pulseNeon {
+      0% { box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(0, 255, 157, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 255, 157, 0); }
+    }
   </style>
 </head>
-<body class="pb-16">
-  <!-- Header -->
-  <header class="sticky top-0 z-30 glass border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl aurora-btn flex items-center justify-center font-extrabold text-xl text-slate-950">
-          L
+<body class="cyber-grid pb-20">
+
+  <div id="ban-screen" class="fixed inset-0 z-[100] hidden bg-[#05070e]/95 backdrop-blur-xl flex items-center justify-center p-6 text-center">
+    <div class="max-w-md w-full glass-futuristic rounded-3xl p-8 border border-rose-500/40 space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-center text-rose-400">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-12.728 12.728M5.636 5.636l12.728 12.728M12 2.25c5.385 0 9.75 4.365 9.75 9.75s-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12 6.615 2.25 12 2.25z"/>
+        </svg>
+      </div>
+      <h2 class="text-2xl font-black text-rose-400">تم حظر حسابك من منصة LOOK</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">تم إيقاف وصول هذا المعرّف/الجهاز بقرار إدارة المنصة.</p>
+      <div id="banned-id-badge" class="inline-block text-xs font-mono px-3 py-1.5 rounded-xl bg-white/5 text-slate-400 border border-white/10"></div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-30 glass-futuristic border-b border-cyan-400/20">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div onclick="resetToHome()" class="flex items-center gap-3 cursor-pointer">
+        <div class="w-11 h-11 rounded-2xl neon-btn flex items-center justify-center">
+          <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
         </div>
         <div>
-          <h1 class="text-xl font-extrabold tracking-wide leading-none">look</h1>
-          <p class="text-xs text-slate-400 mt-1">عالم الشباب • بيع وشراء سريع</p>
+          <div class="flex items-center gap-2">
+            <span class="cyber-font text-xl font-black bg-gradient-to-r from-emerald-300 via-cyan-300 to-purple-400 bg-clip-text text-transparent">LOOK</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30 font-bold">NEXUS</span>
+          </div>
+          <p class="text-[11px] text-slate-400">سوق شبابي • صفحات تجار • خرائط البلدان</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="openOwnerModal()" class="glass px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-300 hover:bg-white/10 transition">
-          لوحة المالك
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="openMapModal()" class="glass-futuristic px-3 py-2 rounded-xl text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+          <span id="header-country">كل البلدان</span>
         </button>
-        <button onclick="toggleCart(true)" class="aurora-btn px-4 py-2 rounded-xl text-xs font-extrabold text-slate-950 flex items-center gap-2">
+
+        <button id="secret-owner-btn" onclick="openOwnerModal()" class="hidden px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+          إدارة المتصلين
+        </button>
+
+        <button onclick="openAuthModal()" class="glass-futuristic px-3 py-2 rounded-xl text-xs font-bold text-white">
+          <span id="user-nav-label">دخول / هاتف</span>
+        </button>
+
+        <button onclick="openMyStorePage()" class="glass-futuristic px-3 py-2 rounded-xl text-xs font-bold text-emerald-300 hidden sm:inline-block">
+          صفحتي
+        </button>
+
+        <button onclick="toggleCart(true)" class="neon-btn px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5">
           <span>السلة</span>
           <span id="cart-count" class="bg-slate-950 text-emerald-300 px-2 py-0.5 rounded-full text-[11px]">0</span>
         </button>
       </div>
     </div>
 
-    <!-- Search & Add Product -->
-    <div class="max-w-6xl mx-auto px-4 pb-3.5 flex flex-col sm:flex-row gap-2.5">
-      <input id="search-input" oninput="renderProducts()" type="text" placeholder="ابحث عن منتج، حذاء، سماعة، أو قطعة ستريت وير..."
-        class="flex-1 glass rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400/60" />
-      <button onclick="openAddModal()" class="glass px-4 py-2.5 rounded-xl text-sm font-bold text-cyan-300 hover:bg-white/10 transition whitespace-nowrap">
-        + أضف منتجاً
+    <div class="max-w-7xl mx-auto px-4 pb-3 flex flex-col sm:flex-row gap-2.5">
+      <input id="search-input" oninput="renderProducts()" type="text"
+        placeholder="ابحث عن منتج، أو اكتب اسم تاجر/متجر لعرض صفحته ومنتجاته..."
+        class="flex-1 glass-futuristic rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+      <button onclick="openAddModal()" class="glass-futuristic px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-300">
+        + نشر منتج في صفحتي
       </button>
     </div>
 
-    <!-- 9 Categories -->
-    <div id="categories-bar" class="max-w-6xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto no-scrollbar"></div>
+    <div id="categories-bar" class="max-w-7xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto no-scrollbar"></div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="max-w-6xl mx-auto px-4 pt-6">
-    <div class="glass rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
-      <div class="space-y-2 max-w-xl">
-        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
-          متجر look المباشر
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-          اكتشف أحدث صيحات الشباب واعرض منتجاتك بسهولة
-        </h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          تصفح 9 أقسام متنوعة، أضف مشترياتك إلى السلة، أو أضف منتجات جديدة مباشرة وأدرها من لوحة المالك.
-        </p>
+  <section class="max-w-7xl mx-auto px-4 pt-6">
+    <div class="glass-futuristic rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+      <div class="space-y-2 max-w-2xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">منصة LOOK المستقبلية</span>
+          <span id="current-user-id-badge" class="text-xs font-mono px-3 py-1 rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/30">ID: جاري التوليد...</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black leading-tight">تسوّق حسب بلدك، أنشئ صفحتك الخاصة، وتواصل مع البائعين مباشرة</h1>
+        <p class="text-xs sm:text-sm text-slate-300">لكل مستخدم معرّف ID خاص وصفحة مستقلة تعرض منتجاته، ويمكن البحث عن أي تاجر ومراسلته أو الاتصال به مباشرة.</p>
       </div>
-      <div class="flex items-center gap-3 self-end md:self-center">
-        <button onclick="selectCategory('الكل')" class="aurora-btn px-5 py-3 rounded-2xl text-sm font-extrabold text-slate-950">
-          تسوّق الآن
-        </button>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="detectUserCountryAuto()" class="glass-futuristic px-4 py-2.5 rounded-2xl text-xs font-bold text-cyan-300">تحديد موقعي الآن</button>
+        <button onclick="openMyStorePage()" class="neon-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm">صفحتي ومنتجاتي</button>
       </div>
     </div>
   </section>
 
-  <!-- Products Grid -->
-  <main class="max-w-6xl mx-auto px-4 pt-6">
-    <div class="flex items-center justify-between mb-4">
-      <h3 id="current-cat-title" class="text-lg font-extrabold">جميع المنتجات</h3>
+  <section id="seller-profile-banner" class="max-w-7xl mx-auto px-4 pt-5 hidden">
+    <div class="glass-futuristic rounded-3xl p-5 border border-purple-400/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300">صفحة تاجر خاصة</span>
+          <span id="seller-page-id" class="text-xs font-mono text-slate-400"></span>
+          <span id="seller-page-country" class="text-xs text-emerald-300 font-bold"></span>
+        </div>
+        <h2 id="seller-page-name" class="text-xl font-black text-white"></h2>
+        <p id="seller-page-bio" class="text-xs text-slate-300"></p>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <a id="seller-call-btn" href="tel:+96500000000" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-400/20 text-emerald-300 border border-emerald-400/40">اتصل بالبائع</a>
+        <button id="seller-msg-btn" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-cyan-400/20 text-cyan-300 border border-cyan-400/40">مراسلة البائع</button>
+        <button onclick="clearSellerFilter()" class="glass-futuristic px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-300">عرض كل المتجر</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 pt-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <h3 id="current-feed-title" class="text-lg font-extrabold">جميع المنتجات</h3>
       <span id="products-count" class="text-xs text-slate-400"></span>
     </div>
     <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   </main>
 
-  <!-- Cart Drawer -->
-  <div id="cart-drawer" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-sm flex justify-end">
-    <div class="w-full max-w-md glass-strong h-full p-5 flex flex-col justify-between">
-      <div class="space-y-4 overflow-y-auto pr-1">
+  <div id="product-detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-lg glass-futuristic rounded-3xl p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="detail-cat" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300"></span>
+            <span id="detail-country" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300"></span>
+          </div>
+          <h3 id="detail-name" class="text-xl font-black mt-2"></h3>
+        </div>
+        <button onclick="closeProductDetail()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <p id="detail-desc" class="text-sm text-slate-300"></p>
+      <div class="glass-futuristic rounded-2xl p-3.5 flex items-center justify-between">
+        <div>
+          <div class="text-xs text-slate-400">البائع والصفحة الخاصة</div>
+          <button id="detail-seller-link" class="text-sm font-extrabold text-purple-300 hover:underline mt-0.5 text-right"></button>
+        </div>
+        <div class="text-left">
+          <div class="text-xs text-slate-400">السعر</div>
+          <div id="detail-price" class="text-lg font-black text-emerald-300"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <a id="detail-call-btn" href="tel:+96500000000" class="py-3 px-4 rounded-2xl text-xs font-extrabold bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 text-center">اتصل بالبائع</a>
+        <button id="detail-msg-btn" class="py-3 px-4 rounded-2xl text-xs font-extrabold bg-cyan-400/20 text-cyan-300 border border-cyan-400/40 text-center">مراسلة البائع</button>
+      </div>
+      <button id="detail-add-cart-btn" class="w-full neon-btn py-3 rounded-2xl text-sm">إضافة إلى السلة</button>
+    </div>
+  </div>
+
+  <div id="chat-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-futuristic rounded-3xl p-5 flex flex-col max-h-[85vh] space-y-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 id="chat-with-title" class="text-base font-black text-cyan-300">مراسلة البائع</h3>
+          <p id="chat-product-context" class="text-[11px] text-slate-400"></p>
+        </div>
+        <button onclick="closeChatModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div id="chat-messages" class="flex-1 overflow-y-auto space-y-2.5 py-2 min-h-[200px]"></div>
+      <div class="flex gap-2 pt-2 border-t border-white/10">
+        <input id="chat-input" type="text" placeholder="اكتب رسالتك للبائع..." onkeydown="if(event.key==='Enter') sendChatMessage()" class="flex-1 glass-futuristic rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none" />
+        <button onclick="sendChatMessage()" class="neon-btn px-4 py-2.5 rounded-xl text-xs">إرسال</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="map-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-futuristic rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-lg font-black text-emerald-300">خريطة البلدان والمنتجات</h3>
+        <button onclick="closeMapModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div id="countries-list" class="grid grid-cols-2 gap-2"></div>
+      <button onclick="detectUserCountryAuto()" class="w-full glass-futuristic py-2.5 rounded-xl text-xs font-extrabold text-cyan-300">كشف بلدي تلقائياً عبر الموقع</button>
+    </div>
+  </div>
+
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-futuristic rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-lg font-black text-purple-300">حسابي ومعرّف ID</h3>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div class="glass-futuristic rounded-2xl p-3.5 text-xs space-y-1">
+        <div class="text-slate-400">معرّف المستخدم الخاص بك:</div>
+        <div id="auth-user-id" class="font-mono text-sm font-extrabold text-emerald-300"></div>
+        <div id="auth-status-text" class="text-slate-300"></div>
+      </div>
+      <div id="phone-step-1" class="space-y-3">
+        <input id="auth-name" type="text" placeholder="اسمك أو اسم صفحتك التجارية" class="w-full glass-futuristic rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+        <input id="auth-phone" type="tel" placeholder="رقم الهاتف (مثال: +96550000000)" class="w-full glass-futuristic rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+        <select id="auth-country" class="w-full glass-futuristic rounded-xl px-3.5 py-2.5 text-sm bg-slate-950 focus:outline-none"></select>
+        <button onclick="sendOtpCode()" class="w-full neon-btn py-3 rounded-xl text-xs sm:text-sm">إرسال كود التأكيد إلى جهازي</button>
+      </div>
+      <div id="phone-step-2" class="hidden space-y-3">
+        <div id="otp-hint-box" class="p-3 rounded-xl bg-emerald-400/15 border border-emerald-400/30 text-xs text-emerald-200 font-bold"></div>
+        <input id="auth-otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="أدخل كود التأكيد (6 أرقام)" class="w-full glass-futuristic rounded-xl px-3.5 py-2.5 text-sm text-center font-mono focus:outline-none" />
+        <button onclick="verifyOtpCode()" class="w-full neon-btn py-3 rounded-xl text-xs sm:text-sm">تأكيد الكود وتفعيل الحساب</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="add-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-futuristic rounded-3xl p-6 space-y-3.5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-lg font-black text-emerald-300">نشر منتج في صفحتك</h3>
+        <button onclick="closeAddModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <input id="p-name" type="text" placeholder="اسم المنتج" class="w-full glass-futuristic rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+      <input id="p-price" type="number" step="0.1" placeholder="السعر" class="w-full glass-futuristic rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+      <select id="p-cat" class="w-full glass-futuristic rounded-xl px-3.5 py-2.5 text-sm bg-slate-950 focus:outline-none"></select>
+      <select id="p-country" class="w-full glass-futuristic rounded-xl px-3.5 py-2.5 text-sm bg-slate-950 focus:outline-none"></select>
+      <input id="p-phone" type="tel" placeholder="رقم هاتف البائع" class="w-full glass-futuristic rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+      <textarea id="p-desc" rows="2" placeholder="وصف المنتج..." class="w-full glass-futuristic rounded-xl px-3.5 py-2.5 text-sm focus:outline-none"></textarea>
+      <button onclick="addProduct()" class="w-full neon-btn py-3 rounded-xl text-sm">نشر المنتج الآن</button>
+    </div>
+  </div>
+
+  <div id="owner-modal" class="fixed inset-0 z-[70] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-xl glass-futuristic rounded-3xl p-6 space-y-4 max-h-[88vh] overflow-y-auto border border-amber-400/30">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-lg font-black text-amber-300">لوحة الإدارة — المتصلون والحظر المباشر</h3>
+        <button onclick="closeOwnerModal()" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div id="owner-auth" class="space-y-3">
+        <input id="owner-pin-input" type="password" inputmode="numeric" placeholder="رمز PIN السري (2004)" class="w-full glass-futuristic rounded-xl px-4 py-2.5 text-sm focus:outline-none" />
+        <button onclick="verifyOwnerPin()" class="w-full neon-btn py-2.5 rounded-xl text-xs sm:text-sm">دخول الإدارة</button>
+      </div>
+      <div id="owner-panel" class="hidden space-y-5">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold text-emerald-300 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot inline-block"></span>
+              <span>الأعضاء المتصلون حالياً</span>
+            </h4>
+            <span id="online-count-badge" class="text-xs text-slate-400">0 متصل</span>
+          </div>
+          <div id="online-users-list" class="space-y-2"></div>
+        </div>
+        <div class="space-y-2">
+          <h4 class="text-sm font-extrabold text-rose-400">قائمة المحظورين (Banned)</h4>
+          <div id="banned-users-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cart-drawer" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md glass-futuristic h-full p-5 flex flex-col justify-between">
+      <div class="space-y-4 overflow-y-auto">
         <div class="flex items-center justify-between border-b border-white/10 pb-3">
-          <h3 class="text-lg font-extrabold">سلة التسوق</h3>
-          <button onclick="toggleCart(false)" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+          <h3 class="text-lg font-black">سلة التسوق</h3>
+          <button onclick="toggleCart(false)" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
         </div>
         <div id="cart-items" class="space-y-3"></div>
       </div>
-
       <div class="border-t border-white/10 pt-4 space-y-3">
         <div class="flex items-center justify-between text-sm font-bold">
           <span>الإجمالي:</span>
-          <span id="cart-total" class="text-emerald-300 text-base">0 د.ك</span>
+          <span id="cart-total" class="text-emerald-300 text-base">0.00</span>
         </div>
-        <button onclick="checkoutCart()" class="w-full aurora-btn py-3 rounded-2xl text-sm font-extrabold text-slate-950">
-          إتمام الطلب
-        </button>
+        <button onclick="checkoutCart()" class="w-full neon-btn py-3 rounded-xl text-sm">إتمام الطلب</button>
       </div>
     </div>
-  </div>
-
-  <!-- Add Product Modal -->
-  <div id="add-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md glass-strong rounded-3xl p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold">إضافة منتج جديد</h3>
-        <button onclick="closeAddModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
-      </div>
-      <div class="space-y-3">
-        <input id="p-name" type="text" placeholder="اسم المنتج" class="w-full glass rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
-        <input id="p-price" type="number" step="0.1" placeholder="السعر (مثال: 15)" class="w-full glass rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
-        <select id="p-cat" class="w-full glass rounded-xl px-3.5 py-2.5 text-sm bg-slate-900 focus:outline-none"></select>
-        <input id="p-seller" type="text" placeholder="اسم البائع أو الحساب" class="w-full glass rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
-        <textarea id="p-desc" rows="2" placeholder="وصف مختصر للمنتج..." class="w-full glass rounded-xl px-3.5 py-2.5 text-sm focus:outline-none"></textarea>
-      </div>
-      <button onclick="addProduct()" class="w-full aurora-btn py-3 rounded-2xl text-sm font-extrabold text-slate-950">
-        نشر المنتج
-      </button>
-    </div>
-  </div>
-
-  <!-- Owner Modal -->
-  <div id="owner-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-lg glass-strong rounded-3xl p-6 space-y-4 max-h-[88vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h3 class="text-lg font-extrabold text-emerald-300">لوحة تحكم المالك — look</h3>
-        <button onclick="closeOwnerModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
-      </div>
-
-      <div id="owner-auth" class="space-y-3">
-        <p class="text-xs text-slate-300">أدخل رمز PIN الخاص بالمالك للوصول إلى إدارة المنتجات والطلبات.</p>
-        <input id="owner-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="رمز PIN (الافتراضي: 2004)"
-          class="w-full glass rounded-xl px-4 py-2.5 text-sm focus:outline-none" />
-        <button onclick="verifyOwnerPin()" class="w-full aurora-btn py-2.5 rounded-xl text-sm font-extrabold text-slate-950">
-          دخول اللوحة
-        </button>
-      </div>
-
-      <div id="owner-panel" class="hidden space-y-5">
-        <div class="grid grid-cols-2 gap-3 text-center">
-          <div class="glass rounded-2xl p-3">
-            <div id="stat-products" class="text-xl font-extrabold text-emerald-300">0</div>
-            <div class="text-xs text-slate-400">عدد المنتجات</div>
-          </div>
-          <div class="glass rounded-2xl p-3">
-            <div id="stat-orders" class="text-xl font-extrabold text-cyan-300">0</div>
-            <div class="text-xs text-slate-400">الطلبات المسجلة</div>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <h4 class="text-sm font-bold">إدارة المنتجات</h4>
-          <div id="owner-products-list" class="space-y-2"></div>
-        </div>
-
-        <div class="space-y-2">
-          <h4 class="text-sm font-bold">الطلبات الأخيرة</h4>
-          <div id="owner-orders-list" class="space-y-2 text-xs"></div>
-        </div>
-
-        <button onclick="resetDemoData()" class="w-full py-2.5 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:bg-rose-500/30">
-          استعادة المنتجات الافتراضية
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
+  </div>  <script>
     const OWNER_PIN = '2004';
-    const CATEGORIES = [
-      'الكل',
-      'ستريت وير',
-      'أحذية',
-      'إلكترونيات',
-      'إكسسوارات',
-      'عطور وعناية',
-      'قيمنق',
-      'رياضة',
-      'ديكور وغرف',
-      'عروض الشباب'
-    ];
+    const COUNTRIES = ['الكويت', 'السعودية', 'الإمارات', 'مصر', 'قطر', 'البحرين', 'عُمان', 'الأردن', 'المغرب', 'العراق'];
+    const CATEGORIES = ['الكل', 'ستريت وير', 'أحذية', 'إلكترونيات', 'إكسسوارات', 'عطور وعناية', 'قيمنق', 'رياضة', 'ديكور وغرف', 'عروض الشباب'];
 
     const DEFAULT_PRODUCTS = [
-      { id: 1, name: 'هودي أوفرسايز نيون أسود', price: 14.5, category: 'ستريت وير', seller: '@look_style', desc: 'قطن ثقيل مريح بقصة شبابية حديثة.' },
-      { id: 2, name: 'سنيكرز رياضي أبيض وأخضر', price: 22.0, category: 'أحذية', seller: '@step_up', desc: 'نعل مبطن للاستخدام اليومي والمشي الطويل.' },
-      { id: 3, name: 'سماعة رأس لاسلكية بتأثير ضوئي', price: 18.0, category: 'إلكترونيات', seller: '@tech_wave', desc: 'صوت نقي وبطارية تدوم لساعات طويلة.' },
-      { id: 4, name: 'سلسلة فضية وسوار شبابي', price: 8.5, category: 'إكسسوارات', seller: '@vibe_box', desc: 'تصميم عصري مقاوم للبهتان.' },
-      { id: 5, name: 'عطر أخشاب وعنبر شبابي 100 مل', price: 16.0, category: 'عطور وعناية', seller: '@scent_lab', desc: 'ثبات قوي مناسب للمساء والطلعات.' },
-      { id: 6, name: 'ماوس باد قيمنق XL أسود', price: 9.0, category: 'قيمنق', seller: '@pro_aim', desc: 'سطح انزلاق سلس وحواف مخيطة.' },
-      { id: 7, name: 'تيشيرت تمرين تنفسي سريع الجفاف', price: 7.5, category: 'رياضة', seller: '@fit_club', desc: 'مناسب للتمارين اليومية والحديد.' },
-      { id: 8, name: 'إضاءة جدارية زجاجية غروب/شفق', price: 11.0, category: 'ديكور وغرف', seller: '@room_glow', desc: 'تمنح الغرفة أجواء تصوير وإضاءة هادئة.' },
-      { id: 9, name: 'بكج الشباب: هودي + إكسسوار', price: 19.5, category: 'عروض الشباب', seller: '@look_deals', desc: 'عرض خاص لفترة محدودة بسعر مخفض.' }
+      { id: 101, name: 'هودي نيون مستقبلي أسود', price: 15.0, category: 'ستريت وير', country: 'الكويت', sellerId: 'USR-1001', sellerName: 'متجر نيو لوك', sellerPhone: '+96550011223', desc: 'قماش ثقيل بطبعة عاكسة للضوء مناسب للأجواء الليلية.' },
+      { id: 102, name: 'سنيكرز سايبر أبيض وأخضر', price: 24.0, category: 'أحذية', country: 'السعودية', sellerId: 'USR-1002', sellerName: 'ركن الأحذية', sellerPhone: '+966501112233', desc: 'راحة فائقة للمشي والطلعات اليومية.' },
+      { id: 103, name: 'سماعة لاسلكية بإضاءة LED', price: 19.5, category: 'إلكترونيات', country: 'الإمارات', sellerId: 'USR-1003', sellerName: 'تيك زون', sellerPhone: '+971501234567', desc: 'عزل صوتي وصوت نقي للألعاب والموسيقى.' },
+      { id: 104, name: 'عطر عنبر وخشب عود 100 مل', price: 17.0, category: 'عطور وعناية', country: 'مصر', sellerId: 'USR-1004', sellerName: 'عطور الشرق', sellerPhone: '+201001112233', desc: 'ثبات طويل وفوحان مميز.' }
     ];
 
+    function getOrCreateUserId() {
+      let uid = localStorage.getItem('look_user_id');
+      if (!uid) {
+        uid = 'USR-' + Math.floor(100000 + Math.random() * 900000);
+        localStorage.setItem('look_user_id', uid);
+      }
+      return uid;
+    }
+
     let state = {
+      userId: getOrCreateUserId(),
+      userProfile: JSON.parse(localStorage.getItem('look_user_profile') || 'null') || {
+        name: 'مستخدم جديد', phone: '', country: 'الكويت', verified: false
+      },
+      selectedCountry: localStorage.getItem('look_selected_country') || 'الكل',
       selectedCategory: 'الكل',
+      activeSellerId: null,
       products: JSON.parse(localStorage.getItem('look_products') || 'null') || DEFAULT_PRODUCTS,
       cart: JSON.parse(localStorage.getItem('look_cart') || '[]'),
-      orders: JSON.parse(localStorage.getItem('look_orders') || '[]')
+      chats: JSON.parse(localStorage.getItem('look_chats') || '{}'),
+      bannedIds: JSON.parse(localStorage.getItem('look_banned_ids') || '[]'),
+      onlineSessions: JSON.parse(localStorage.getItem('look_online_sessions') || '[]'),
+      pendingOtp: null,
+      activeChatProduct: null
     };
 
     function saveState() {
+      localStorage.setItem('look_user_profile', JSON.stringify(state.userProfile));
+      localStorage.setItem('look_selected_country', state.selectedCountry);
       localStorage.setItem('look_products', JSON.stringify(state.products));
       localStorage.setItem('look_cart', JSON.stringify(state.cart));
-      localStorage.setItem('look_orders', JSON.stringify(state.orders));
+      localStorage.setItem('look_chats', JSON.stringify(state.chats));
+      localStorage.setItem('look_banned_ids', JSON.stringify(state.bannedIds));
+      localStorage.setItem('look_online_sessions', JSON.stringify(state.onlineSessions));
+    }
+
+    function registerPresence() {
+      const now = Date.now();
+      const currentSession = {
+        userId: state.userId,
+        name: state.userProfile.name,
+        phone: state.userProfile.phone || 'غير مسجل',
+        country: state.selectedCountry === 'الكل' ? state.userProfile.country : state.selectedCountry,
+        lastSeen: new Date().toLocaleTimeString('ar-KW'),
+        ts: now
+      };
+      const others = state.onlineSessions.filter(s => s.userId !== state.userId && (now - s.ts) < 3600000);
+      state.onlineSessions = [currentSession, ...others];
+      saveState();
+      checkBanStatus();
+    }
+
+    function checkBanStatus() {
+      const isBanned = state.bannedIds.includes(state.userId) ||
+        (state.userProfile.phone && state.bannedIds.includes(state.userProfile.phone));
+      document.getElementById('ban-screen').classList.toggle('hidden', !isBanned);
+      document.getElementById('banned-id-badge').textContent = `معرّفك: ${state.userId}`;
+    }
+
+    function initSecretAdminTrigger() {
+      if (new URLSearchParams(window.location.search).get('admin') === OWNER_PIN) {
+        document.getElementById('secret-owner-btn').classList.remove('hidden');
+      }
+    }
+
+    function initSelects() {
+      document.getElementById('p-cat').innerHTML = CATEGORIES.filter(c => c !== 'الكل').map(c => `<option value="${c}">${c}</option>`).join('');
+      document.getElementById('p-country').innerHTML = COUNTRIES.map(c => `<option value="${c}" ${c === state.userProfile.country ? 'selected' : ''}>${c}</option>`).join('');
+      document.getElementById('auth-country').innerHTML = COUNTRIES.map(c => `<option value="${c}" ${c === state.userProfile.country ? 'selected' : ''}>${c}</option>`).join('');
+    }
+
+    function renderHeaderInfo() {
+      document.getElementById('header-country').textContent = state.selectedCountry;
+      document.getElementById('current-user-id-badge').textContent = `ID: ${state.userId}`;
+      document.getElementById('user-nav-label').textContent = state.userProfile.verified ? state.userProfile.name : 'دخول / هاتف';
     }
 
     function renderCategories() {
-      const bar = document.getElementById('categories-bar');
-      const select = document.getElementById('p-cat');
-      select.innerHTML = CATEGORIES.filter(c => c !== 'الكل')
-        .map(c => `<option value="${c}">${c}</option>`).join('');
-
-      bar.innerHTML = CATEGORIES.map(cat => {
+      document.getElementById('categories-bar').innerHTML = CATEGORIES.map(cat => {
         const active = state.selectedCategory === cat;
-        return `<button onclick="selectCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
-          active ? 'aurora-btn text-slate-950' : 'glass text-slate-300 hover:bg-white/10'
-        }">${cat}</button>`;
+        return `<button onclick="selectCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${active ? 'neon-btn' : 'glass-futuristic text-slate-300'}">${cat}</button>`;
       }).join('');
     }
 
     function selectCategory(cat) {
       state.selectedCategory = cat;
-      document.getElementById('current-cat-title').textContent = cat === 'الكل' ? 'جميع المنتجات' : `قسم: ${cat}`;
+      renderCategories();
+      renderProducts();
+    }
+
+    function filterBySeller(sellerId) {
+      state.activeSellerId = sellerId;
+      const sample = state.products.find(p => p.sellerId === sellerId);
+      if (!sample) return;
+      document.getElementById('seller-profile-banner').classList.remove('hidden');
+      document.getElementById('seller-page-name').textContent = sample.sellerName || 'صفحة تاجر';
+      document.getElementById('seller-page-id').textContent = `ID: ${sample.sellerId}`;
+      document.getElementById('seller-page-country').textContent = `البلد: ${sample.country || 'غير محدد'}`;
+      document.getElementById('seller-page-bio').textContent = `جميع المنتجات المعروضة في صفحة ${sample.sellerName} الخاصة.`;
+      document.getElementById('seller-call-btn').href = `tel:${(sample.sellerPhone || '+96550000000').replace(/\s+/g, '')}`;
+      document.getElementById('seller-msg-btn').onclick = () => openChatModal(sample);
+      renderProducts();
+    }
+
+    function clearSellerFilter() {
+      state.activeSellerId = null;
+      document.getElementById('seller-profile-banner').classList.add('hidden');
+      renderProducts();
+    }
+
+    function openMyStorePage() {
+      if (!state.userProfile.verified) return openAuthModal();
+      filterBySeller(state.userId);
+    }
+
+    function resetToHome() {
+      state.activeSellerId = null;
+      state.selectedCategory = 'الكل';
+      document.getElementById('search-input').value = '';
+      document.getElementById('seller-profile-banner').classList.add('hidden');
       renderCategories();
       renderProducts();
     }
 
     function renderProducts() {
-      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
       const filtered = state.products.filter(p => {
+        const matchSeller = !state.activeSellerId || p.sellerId === state.activeSellerId;
+        const matchCountry = state.activeSellerId || state.selectedCountry === 'الكل' || p.country === state.selectedCountry;
         const matchCat = state.selectedCategory === 'الكل' || p.category === state.selectedCategory;
-        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
-        return matchCat && matchQuery;
+        const matchQuery = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || (p.sellerName && p.sellerName.toLowerCase().includes(q));
+        return matchSeller && matchCountry && matchCat && matchQuery;
       });
 
+      document.getElementById('current-feed-title').textContent = state.activeSellerId ? 'منتجات الصفحة الخاصة' : (state.selectedCountry === 'الكل' ? 'جميع المنتجات' : `منتجات في ${state.selectedCountry}`);
       document.getElementById('products-count').textContent = `${filtered.length} منتج`;
       const grid = document.getElementById('products-grid');
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full glass rounded-2xl p-8 text-center text-sm text-slate-400">لا توجد منتجات مطابقة للبحث أو القسم الحالي.</div>`;
+        grid.innerHTML = `<div class="col-span-full glass-futuristic rounded-3xl p-8 text-center text-sm text-slate-400">لا توجد منتجات مطابقة للبلد أو البحث الحالي.</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(p => `
-        <div class="glass rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-emerald-400/40 transition">
+        <div class="glass-futuristic rounded-3xl p-5 flex flex-col justify-between gap-4 transition">
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300">${p.category}</span>
-              <span class="text-xs text-slate-400">${p.seller || '@look'}</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cyan-400/15 text-cyan-300">${p.category}</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-300">${p.country || 'عام'}</span>
             </div>
-            <h4 class="text-base font-extrabold text-white">${p.name}</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">${p.desc}</p>
+            <h4 onclick="openProductDetail(${p.id})" class="text-base font-black text-white cursor-pointer hover:text-emerald-300">${p.name}</h4>
+            <p class="text-xs text-slate-300">${p.desc}</p>
+            <button onclick="filterBySeller('${p.sellerId}')" class="text-xs font-bold text-purple-300 hover:underline pt-1 inline-block">صفحة البائع: ${p.sellerName || p.sellerId}</button>
           </div>
-
-          <div class="flex items-center justify-between pt-3 border-t border-white/10">
-            <span class="text-base font-extrabold text-emerald-300">${Number(p.price).toFixed(2)} د.ك</span>
-            <button onclick="addToCart(${p.id})" class="aurora-btn px-4 py-2 rounded-xl text-xs font-extrabold text-slate-950">
-              أضف للسلة
-            </button>
+          <div class="flex items-center justify-between pt-3 border-t border-white/10 gap-2">
+            <span class="text-base font-black text-emerald-300">${Number(p.price).toFixed(2)}</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openProductDetail(${p.id})" class="glass-futuristic px-3 py-2 rounded-xl text-xs font-bold text-cyan-300">تواصل وعرض</button>
+              <button onclick="addToCart(${p.id})" class="neon-btn px-3.5 py-2 rounded-xl text-xs">+ سلة</button>
+            </div>
           </div>
         </div>
       `).join('');
     }
 
+    function openProductDetail(id) {
+      const p = state.products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('detail-cat').textContent = p.category;
+      document.getElementById('detail-country').textContent = p.country || 'عام';
+      document.getElementById('detail-name').textContent = p.name;
+      document.getElementById('detail-desc').textContent = p.desc;
+      document.getElementById('detail-price').textContent = Number(p.price).toFixed(2);
+      const sellerBtn = document.getElementById('detail-seller-link');
+      sellerBtn.textContent = `${p.sellerName || 'بائع'} (${p.sellerId})`;
+      sellerBtn.onclick = () => { closeProductDetail(); filterBySeller(p.sellerId); };
+      document.getElementById('detail-call-btn').href = `tel:${(p.sellerPhone || '+96550000000').replace(/\s+/g, '')}`;
+      document.getElementById('detail-msg-btn').onclick = () => openChatModal(p);
+      document.getElementById('detail-add-cart-btn').onclick = () => { addToCart(p.id); closeProductDetail(); };
+      document.getElementById('product-detail-modal').classList.remove('hidden');
+    }
+
+    function closeProductDetail() { document.getElementById('product-detail-modal').classList.add('hidden'); }
+
+    function openChatModal(product) {
+      state.activeChatProduct = product;
+      document.getElementById('chat-with-title').textContent = `محادثة مع: ${product.sellerName || 'البائع'}`;
+      document.getElementById('chat-product-context').textContent = `بخصوص: ${product.name}`;
+      renderChatMessages();
+      document.getElementById('chat-modal').classList.remove('hidden');
+    }
+
+    function closeChatModal() { document.getElementById('chat-modal').classList.add('hidden'); }
+
+    function renderChatMessages() {
+      const p = state.activeChatProduct;
+      if (!p) return;
+      const roomKey = `${state.userId}__${p.sellerId}__${p.id}`;
+      const msgs = state.chats[roomKey] || [];
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = msgs.length ? msgs.map(m => `
+        <div class="p-3 rounded-2xl text-xs max-w-[85%] ${m.senderId === state.userId ? 'bg-emerald-400/20 text-emerald-100 mr-auto' : 'bg-cyan-400/15 text-cyan-100 ml-auto'}">
+          <div class="font-bold mb-0.5">${m.senderName}</div>
+          <div>${m.text}</div>
+          <div class="text-[10px] text-slate-400 mt-1">${m.time}</div>
+        </div>
+      `).join('') : `<div class="text-center text-xs text-slate-400 py-8">ابدأ المحادثة مع البائع مباشرة.</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      const p = state.activeChatProduct;
+      if (!text || !p) return;
+      const roomKey = `${state.userId}__${p.sellerId}__${p.id}`;
+      if (!state.chats[roomKey]) state.chats[roomKey] = [];
+      state.chats[roomKey].push({ senderId: state.userId, senderName: state.userProfile.name || state.userId, text, time: new Date().toLocaleTimeString('ar-KW') });
+      input.value = '';
+      saveState();
+      renderChatMessages();
+    }
+
+    function openMapModal() {
+      document.getElementById('countries-list').innerHTML = ['الكل', ...COUNTRIES].map(c => `
+        <button onclick="selectCountryFromMap('${c}')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold ${state.selectedCountry === c ? 'neon-btn' : 'glass-futuristic text-slate-200'}">${c}</button>
+      `).join('');
+      document.getElementById('map-modal').classList.remove('hidden');
+    }
+
+    function closeMapModal() { document.getElementById('map-modal').classList.add('hidden'); }
+
+    function selectCountryFromMap(country) {
+      state.selectedCountry = country;
+      saveState();
+      renderHeaderInfo();
+      renderProducts();
+      closeMapModal();
+    }
+
+    function detectUserCountryAuto() {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      let detected = 'الكويت';
+      if (tz.includes('Riyadh')) detected = 'السعودية';
+      else if (tz.includes('Dubai')) detected = 'الإمارات';
+      else if (tz.includes('Cairo')) detected = 'مصر';
+      else if (tz.includes('Qatar')) detected = 'قطر';
+      else if (tz.includes('Bahrain')) detected = 'البحرين';
+      else if (tz.includes('Muscat')) detected = 'عُمان';
+      else if (tz.includes('Amman')) detected = 'الأردن';
+      else if (tz.includes('Casablanca')) detected = 'المغرب';
+      else if (tz.includes('Baghdad')) detected = 'العراق';
+      selectCountryFromMap(detected);
+      alert(`تم تحديد بلدك الحالي: ${detected}`);
+    }
+
+    function openAuthModal() {
+      document.getElementById('auth-user-id').textContent = state.userId;
+      document.getElementById('auth-name').value = state.userProfile.name === 'مستخدم جديد' ? '' : state.userProfile.name;
+      document.getElementById('auth-phone').value = state.userProfile.phone || '';
+      document.getElementById('auth-status-text').textContent = state.userProfile.verified ? `موثق برقم ${state.userProfile.phone}` : 'سجّل رقم هاتفك وأكد الكود.';
+      document.getElementById('phone-step-1').classList.remove('hidden');
+      document.getElementById('phone-step-2').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+
+    function sendOtpCode() {
+      const name = document.getElementById('auth-name').value.trim();
+      const phone = document.getElementById('auth-phone').value.trim();
+      const country = document.getElementById('auth-country').value;
+      if (!name || !phone) return alert('أدخل الاسم ورقم الهاتف.');
+      const otp = String(Math.floor(100000 + Math.random() * 900000));
+      state.pendingOtp = { otp, name, phone, country };
+      document.getElementById('phone-step-1').classList.add('hidden');
+      document.getElementById('phone-step-2').classList.remove('hidden');
+      document.getElementById('otp-hint-box').textContent = `كود التأكيد على جهازك (${phone}): ${otp}`;
+    }
+
+    function verifyOtpCode() {
+      const entered = document.getElementById('auth-otp-input').value.trim();
+      if (!state.pendingOtp || entered !== state.pendingOtp.otp) return alert('الكود غير صحيح.');
+      state.userProfile = { name: state.pendingOtp.name, phone: state.pendingOtp.phone, country: state.pendingOtp.country, verified: true };
+      state.selectedCountry = state.userProfile.country;
+      state.pendingOtp = null;
+      saveState();
+      registerPresence();
+      renderHeaderInfo();
+      renderProducts();
+      closeAuthModal();
+    }
+
+    function openAddModal() {
+      document.getElementById('p-phone').value = state.userProfile.phone || '';
+      document.getElementById('add-modal').classList.remove('hidden');
+    }
+
+    function closeAddModal() { document.getElementById('add-modal').classList.add('hidden'); }
+
+    function addProduct() {
+      const name = document.getElementById('p-name').value.trim();
+      const price = parseFloat(document.getElementById('p-price').value);
+      const category = document.getElementById('p-cat').value;
+      const country = document.getElementById('p-country').value;
+      const sellerPhone = document.getElementById('p-phone').value.trim() || state.userProfile.phone || '+96550000000';
+      const desc = document.getElementById('p-desc').value.trim() || 'منتج متاح في صفحة البائع.';
+      if (!name || isNaN(price) || price <= 0) return alert('أدخل اسم المنتج وسعراً صحيحاً.');
+      state.products.unshift({
+        id: Date.now(), name, price, category, country,
+        sellerId: state.userId,
+        sellerName: state.userProfile.verified ? state.userProfile.name : `صفحة ${state.userId}`,
+        sellerPhone, desc
+      });
+      saveState();
+      renderProducts();
+      closeAddModal();
+    }
+
     function addToCart(id) {
-      const product = state.products.find(p => p.id === id);
-      if (!product) return;
-      const existing = state.cart.find(item => item.id === id);
+      const p = state.products.find(item => item.id === id);
+      if (!p) return;
+      const existing = state.cart.find(i => i.id === id);
       if (existing) existing.qty += 1;
-      else state.cart.push({ ...product, qty: 1 });
+      else state.cart.push({ ...p, qty: 1 });
       saveState();
       renderCart();
     }
@@ -315,137 +683,84 @@
     }
 
     function renderCart() {
-      const count = state.cart.reduce((sum, i) => sum + i.qty, 0);
-      const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      document.getElementById('cart-count').textContent = count;
-      document.getElementById('cart-total').textContent = `${total.toFixed(2)} د.ك`;
-
-      const container = document.getElementById('cart-items');
-      if (!state.cart.length) {
-        container.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">السلة فارغة حالياً.</p>`;
-        return;
-      }
-
-      container.innerHTML = state.cart.map(item => `
-        <div class="glass rounded-2xl p-3.5 flex items-center justify-between gap-3">
+      document.getElementById('cart-count').textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-total').textContent = state.cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
+      document.getElementById('cart-items').innerHTML = state.cart.length ? state.cart.map(i => `
+        <div class="glass-futuristic rounded-2xl p-3 flex items-center justify-between gap-2">
           <div>
-            <div class="text-sm font-bold">${item.name}</div>
-            <div class="text-xs text-emerald-300">${(item.price * item.qty).toFixed(2)} د.ك</div>
+            <div class="text-xs font-extrabold">${i.name}</div>
+            <div class="text-[11px] text-emerald-300">${(i.price * i.qty).toFixed(2)}</div>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg glass text-sm font-bold">-</button>
-            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
-            <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg glass text-sm font-bold">+</button>
+          <div class="flex items-center gap-1.5">
+            <button onclick="updateQty(${i.id}, -1)" class="w-7 h-7 rounded-lg glass-futuristic text-xs font-bold">-</button>
+            <span class="text-xs font-bold w-4 text-center">${i.qty}</span>
+            <button onclick="updateQty(${i.id}, 1)" class="w-7 h-7 rounded-lg glass-futuristic text-xs font-bold">+</button>
           </div>
         </div>
-      `).join('');
+      `).join('') : `<div class="text-center text-xs text-slate-400 py-8">السلة فارغة حالياً.</div>`;
     }
+
+    function toggleCart(show) { document.getElementById('cart-drawer').classList.toggle('hidden', !show); }
 
     function checkoutCart() {
       if (!state.cart.length) return alert('السلة فارغة.');
-      const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      state.orders.unshift({
-        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
-        items: state.cart.map(i => `${i.name} (x${i.qty})`).join('، '),
-        total: total.toFixed(2),
-        date: new Date().toLocaleString('ar-KW')
-      });
       state.cart = [];
       saveState();
       renderCart();
       toggleCart(false);
-      alert('تم تسجيل طلبك بنجاح في متجر look!');
+      alert('تم تسجيل طلبك بنجاح!');
     }
 
-    function toggleCart(show) {
-      document.getElementById('cart-drawer').classList.toggle('hidden', !show);
-    }
-
-    function openAddModal() {
-      document.getElementById('add-modal').classList.remove('hidden');
-    }
-
-    function closeAddModal() {
-      document.getElementById('add-modal').classList.add('hidden');
-    }
-
-    function addProduct() {
-      const name = document.getElementById('p-name').value.trim();
-      const price = parseFloat(document.getElementById('p-price').value);
-      const category = document.getElementById('p-cat').value;
-      const seller = document.getElementById('p-seller').value.trim() || '@look_member';
-      const desc = document.getElementById('p-desc').value.trim() || 'منتج متاح الآن في متجر look.';
-
-      if (!name || isNaN(price) || price <= 0) {
-        return alert('يرجى إدخال اسم المنتج وسعر صحيح.');
-      }
-
-      state.products.unshift({ id: Date.now(), name, price, category, seller, desc });
-      saveState();
-      renderProducts();
-      closeAddModal();
-      document.getElementById('p-name').value = '';
-      document.getElementById('p-price').value = '';
-      document.getElementById('p-seller').value = '';
-      document.getElementById('p-desc').value = '';
-    }
-
-    function openOwnerModal() {
-      document.getElementById('owner-modal').classList.remove('hidden');
-    }
-
-    function closeOwnerModal() {
-      document.getElementById('owner-modal').classList.add('hidden');
-    }
+    function openOwnerModal() { document.getElementById('owner-modal').classList.remove('hidden'); }
+    function closeOwnerModal() { document.getElementById('owner-modal').classList.add('hidden'); }
 
     function verifyOwnerPin() {
-      const pin = document.getElementById('owner-pin-input').value.trim();
-      if (pin !== OWNER_PIN) return alert('رمز PIN غير صحيح.');
+      if (document.getElementById('owner-pin-input').value.trim() !== OWNER_PIN) return alert('رمز PIN غير صحيح.');
       document.getElementById('owner-auth').classList.add('hidden');
       document.getElementById('owner-panel').classList.remove('hidden');
       renderOwnerPanel();
     }
 
     function renderOwnerPanel() {
-      document.getElementById('stat-products').textContent = state.products.length;
-      document.getElementById('stat-orders').textContent = state.orders.length;
-
-      document.getElementById('owner-products-list').innerHTML = state.products.map(p => `
-        <div class="glass rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
-          <span class="font-bold truncate">${p.name} — ${Number(p.price).toFixed(2)} د.ك</span>
-          <button onclick="deleteProduct(${p.id})" class="text-rose-300 hover:text-rose-200 font-bold">حذف</button>
+      const sessions = state.onlineSessions;
+      document.getElementById('online-count-badge').textContent = `${sessions.length} متصل`;
+      document.getElementById('online-users-list').innerHTML = sessions.length ? sessions.map(s => `
+        <div class="glass-futuristic rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-extrabold text-white">${s.name} <span class="font-mono text-cyan-300">(${s.userId})</span></div>
+            <div class="text-[11px] text-slate-400">البلد: ${s.country} • الهاتف: ${s.phone} • ${s.lastSeen}</div>
+          </div>
+          <button onclick="banUser('${s.userId}', '${s.phone}')" class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 font-extrabold">حظر (Ban)</button>
         </div>
-      `).join('');
+      `).join('') : `<div class="text-xs text-slate-400">لا يوجد متصلون مسجلون حالياً.</div>`;
 
-      document.getElementById('owner-orders-list').innerHTML = state.orders.length
-        ? state.orders.map(o => `
-            <div class="glass rounded-xl p-3 space-y-1">
-              <div class="flex justify-between font-bold text-emerald-300">
-                <span>${o.id}</span>
-                <span>${o.total} د.ك</span>
-              </div>
-              <div class="text-slate-300">${o.items}</div>
-              <div class="text-[11px] text-slate-400">${o.date}</div>
-            </div>
-          `).join('')
-        : `<div class="text-slate-400">لا توجد طلبات حتى الآن.</div>`;
+      document.getElementById('banned-users-list').innerHTML = state.bannedIds.length ? state.bannedIds.map(bId => `
+        <div class="glass-futuristic rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+          <span class="font-mono text-rose-300">${bId}</span>
+          <button onclick="unbanUser('${bId}')" class="text-emerald-300 font-bold hover:underline">فك الحظر</button>
+        </div>
+      `).join('') : `<div class="text-xs text-slate-400">لا توجد حسابات محظورة.</div>`;
     }
 
-    function deleteProduct(id) {
-      state.products = state.products.filter(p => p.id !== id);
+    function banUser(userId, phone) {
+      if (!state.bannedIds.includes(userId)) state.bannedIds.push(userId);
+      if (phone && phone !== 'غير مسجل' && !state.bannedIds.includes(phone)) state.bannedIds.push(phone);
       saveState();
-      renderProducts();
       renderOwnerPanel();
+      checkBanStatus();
     }
 
-    function resetDemoData() {
-      state.products = [...DEFAULT_PRODUCTS];
-      state.orders = [];
+    function unbanUser(id) {
+      state.bannedIds = state.bannedIds.filter(item => item !== id);
       saveState();
-      renderProducts();
       renderOwnerPanel();
+      checkBanStatus();
     }
 
+    initSecretAdminTrigger();
+    initSelects();
+    registerPresence();
+    renderHeaderInfo();
     renderCategories();
     renderProducts();
     renderCart();
