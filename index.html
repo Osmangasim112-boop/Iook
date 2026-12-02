@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>look — عالم الشباب للتسوق</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Cairo', sans-serif; box-sizing: border-box; }
+    body {
+      background: radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.16), transparent 35%),
+                  radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.16), transparent 40%),
+                  radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.16), transparent 45%),
+                  #06080f;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass-strong {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .aurora-btn {
+      background: linear-gradient(135deg, #10b981, #06b6d4, #6366f1);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+    }
+    .aurora-btn:hover { filter: brightness(1.08); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-16">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 glass border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl aurora-btn flex items-center justify-center font-extrabold text-xl text-slate-950">
+          L
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-wide leading-none">look</h1>
+          <p class="text-xs text-slate-400 mt-1">عالم الشباب • بيع وشراء سريع</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openOwnerModal()" class="glass px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-300 hover:bg-white/10 transition">
+          لوحة المالك
+        </button>
+        <button onclick="toggleCart(true)" class="aurora-btn px-4 py-2 rounded-xl text-xs font-extrabold text-slate-950 flex items-center gap-2">
+          <span>السلة</span>
+          <span id="cart-count" class="bg-slate-950 text-emerald-300 px-2 py-0.5 rounded-full text-[11px]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search & Add Product -->
+    <div class="max-w-6xl mx-auto px-4 pb-3.5 flex flex-col sm:flex-row gap-2.5">
+      <input id="search-input" oninput="renderProducts()" type="text" placeholder="ابحث عن منتج، حذاء، سماعة، أو قطعة ستريت وير..."
+        class="flex-1 glass rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400/60" />
+      <button onclick="openAddModal()" class="glass px-4 py-2.5 rounded-xl text-sm font-bold text-cyan-300 hover:bg-white/10 transition whitespace-nowrap">
+        + أضف منتجاً
+      </button>
+    </div>
+
+    <!-- 9 Categories -->
+    <div id="categories-bar" class="max-w-6xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto no-scrollbar"></div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="max-w-6xl mx-auto px-4 pt-6">
+    <div class="glass rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+      <div class="space-y-2 max-w-xl">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+          متجر look المباشر
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+          اكتشف أحدث صيحات الشباب واعرض منتجاتك بسهولة
+        </h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          تصفح 9 أقسام متنوعة، أضف مشترياتك إلى السلة، أو أضف منتجات جديدة مباشرة وأدرها من لوحة المالك.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 self-end md:self-center">
+        <button onclick="selectCategory('الكل')" class="aurora-btn px-5 py-3 rounded-2xl text-sm font-extrabold text-slate-950">
+          تسوّق الآن
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <main class="max-w-6xl mx-auto px-4 pt-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 id="current-cat-title" class="text-lg font-extrabold">جميع المنتجات</h3>
+      <span id="products-count" class="text-xs text-slate-400"></span>
+    </div>
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-40 hidden bg-black/70 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md glass-strong h-full p-5 flex flex-col justify-between">
+      <div class="space-y-4 overflow-y-auto pr-1">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <h3 class="text-lg font-extrabold">سلة التسوق</h3>
+          <button onclick="toggleCart(false)" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+        </div>
+        <div id="cart-items" class="space-y-3"></div>
+      </div>
+
+      <div class="border-t border-white/10 pt-4 space-y-3">
+        <div class="flex items-center justify-between text-sm font-bold">
+          <span>الإجمالي:</span>
+          <span id="cart-total" class="text-emerald-300 text-base">0 د.ك</span>
+        </div>
+        <button onclick="checkoutCart()" class="w-full aurora-btn py-3 rounded-2xl text-sm font-extrabold text-slate-950">
+          إتمام الطلب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-strong rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">إضافة منتج جديد</h3>
+        <button onclick="closeAddModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div class="space-y-3">
+        <input id="p-name" type="text" placeholder="اسم المنتج" class="w-full glass rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+        <input id="p-price" type="number" step="0.1" placeholder="السعر (مثال: 15)" class="w-full glass rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+        <select id="p-cat" class="w-full glass rounded-xl px-3.5 py-2.5 text-sm bg-slate-900 focus:outline-none"></select>
+        <input id="p-seller" type="text" placeholder="اسم البائع أو الحساب" class="w-full glass rounded-xl px-3.5 py-2.5 text-sm focus:outline-none" />
+        <textarea id="p-desc" rows="2" placeholder="وصف مختصر للمنتج..." class="w-full glass rounded-xl px-3.5 py-2.5 text-sm focus:outline-none"></textarea>
+      </div>
+      <button onclick="addProduct()" class="w-full aurora-btn py-3 rounded-2xl text-sm font-extrabold text-slate-950">
+        نشر المنتج
+      </button>
+    </div>
+  </div>
+
+  <!-- Owner Modal -->
+  <div id="owner-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg glass-strong rounded-3xl p-6 space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-lg font-extrabold text-emerald-300">لوحة تحكم المالك — look</h3>
+        <button onclick="closeOwnerModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <div id="owner-auth" class="space-y-3">
+        <p class="text-xs text-slate-300">أدخل رمز PIN الخاص بالمالك للوصول إلى إدارة المنتجات والطلبات.</p>
+        <input id="owner-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="رمز PIN (الافتراضي: 2004)"
+          class="w-full glass rounded-xl px-4 py-2.5 text-sm focus:outline-none" />
+        <button onclick="verifyOwnerPin()" class="w-full aurora-btn py-2.5 rounded-xl text-sm font-extrabold text-slate-950">
+          دخول اللوحة
+        </button>
+      </div>
+
+      <div id="owner-panel" class="hidden space-y-5">
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="glass rounded-2xl p-3">
+            <div id="stat-products" class="text-xl font-extrabold text-emerald-300">0</div>
+            <div class="text-xs text-slate-400">عدد المنتجات</div>
+          </div>
+          <div class="glass rounded-2xl p-3">
+            <div id="stat-orders" class="text-xl font-extrabold text-cyan-300">0</div>
+            <div class="text-xs text-slate-400">الطلبات المسجلة</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-bold">إدارة المنتجات</h4>
+          <div id="owner-products-list" class="space-y-2"></div>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-bold">الطلبات الأخيرة</h4>
+          <div id="owner-orders-list" class="space-y-2 text-xs"></div>
+        </div>
+
+        <button onclick="resetDemoData()" class="w-full py-2.5 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:bg-rose-500/30">
+          استعادة المنتجات الافتراضية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const OWNER_PIN = '2004';
+    const CATEGORIES = [
+      'الكل',
+      'ستريت وير',
+      'أحذية',
+      'إلكترونيات',
+      'إكسسوارات',
+      'عطور وعناية',
+      'قيمنق',
+      'رياضة',
+      'ديكور وغرف',
+      'عروض الشباب'
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: 'هودي أوفرسايز نيون أسود', price: 14.5, category: 'ستريت وير', seller: '@look_style', desc: 'قطن ثقيل مريح بقصة شبابية حديثة.' },
+      { id: 2, name: 'سنيكرز رياضي أبيض وأخضر', price: 22.0, category: 'أحذية', seller: '@step_up', desc: 'نعل مبطن للاستخدام اليومي والمشي الطويل.' },
+      { id: 3, name: 'سماعة رأس لاسلكية بتأثير ضوئي', price: 18.0, category: 'إلكترونيات', seller: '@tech_wave', desc: 'صوت نقي وبطارية تدوم لساعات طويلة.' },
+      { id: 4, name: 'سلسلة فضية وسوار شبابي', price: 8.5, category: 'إكسسوارات', seller: '@vibe_box', desc: 'تصميم عصري مقاوم للبهتان.' },
+      { id: 5, name: 'عطر أخشاب وعنبر شبابي 100 مل', price: 16.0, category: 'عطور وعناية', seller: '@scent_lab', desc: 'ثبات قوي مناسب للمساء والطلعات.' },
+      { id: 6, name: 'ماوس باد قيمنق XL أسود', price: 9.0, category: 'قيمنق', seller: '@pro_aim', desc: 'سطح انزلاق سلس وحواف مخيطة.' },
+      { id: 7, name: 'تيشيرت تمرين تنفسي سريع الجفاف', price: 7.5, category: 'رياضة', seller: '@fit_club', desc: 'مناسب للتمارين اليومية والحديد.' },
+      { id: 8, name: 'إضاءة جدارية زجاجية غروب/شفق', price: 11.0, category: 'ديكور وغرف', seller: '@room_glow', desc: 'تمنح الغرفة أجواء تصوير وإضاءة هادئة.' },
+      { id: 9, name: 'بكج الشباب: هودي + إكسسوار', price: 19.5, category: 'عروض الشباب', seller: '@look_deals', desc: 'عرض خاص لفترة محدودة بسعر مخفض.' }
+    ];
+
+    let state = {
+      selectedCategory: 'الكل',
+      products: JSON.parse(localStorage.getItem('look_products') || 'null') || DEFAULT_PRODUCTS,
+      cart: JSON.parse(localStorage.getItem('look_cart') || '[]'),
+      orders: JSON.parse(localStorage.getItem('look_orders') || '[]')
+    };
+
+    function saveState() {
+      localStorage.setItem('look_products', JSON.stringify(state.products));
+      localStorage.setItem('look_cart', JSON.stringify(state.cart));
+      localStorage.setItem('look_orders', JSON.stringify(state.orders));
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById('categories-bar');
+      const select = document.getElementById('p-cat');
+      select.innerHTML = CATEGORIES.filter(c => c !== 'الكل')
+        .map(c => `<option value="${c}">${c}</option>`).join('');
+
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat;
+        return `<button onclick="selectCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
+          active ? 'aurora-btn text-slate-950' : 'glass text-slate-300 hover:bg-white/10'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      document.getElementById('current-cat-title').textContent = cat === 'الكل' ? 'جميع المنتجات' : `قسم: ${cat}`;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const filtered = state.products.filter(p => {
+        const matchCat = state.selectedCategory === 'الكل' || p.category === state.selectedCategory;
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      document.getElementById('products-count').textContent = `${filtered.length} منتج`;
+      const grid = document.getElementById('products-grid');
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full glass rounded-2xl p-8 text-center text-sm text-slate-400">لا توجد منتجات مطابقة للبحث أو القسم الحالي.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="glass rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-emerald-400/40 transition">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300">${p.category}</span>
+              <span class="text-xs text-slate-400">${p.seller || '@look'}</span>
+            </div>
+            <h4 class="text-base font-extrabold text-white">${p.name}</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">${p.desc}</p>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-white/10">
+            <span class="text-base font-extrabold text-emerald-300">${Number(p.price).toFixed(2)} د.ك</span>
+            <button onclick="addToCart(${p.id})" class="aurora-btn px-4 py-2 rounded-xl text-xs font-extrabold text-slate-950">
+              أضف للسلة
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const product = state.products.find(p => p.id === id);
+      if (!product) return;
+      const existing = state.cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ ...product, qty: 1 });
+      saveState();
+      renderCart();
+    }
+
+    function updateQty(id, delta) {
+      const item = state.cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter(i => i.id !== id);
+      saveState();
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-total').textContent = `${total.toFixed(2)} د.ك`;
+
+      const container = document.getElementById('cart-items');
+      if (!state.cart.length) {
+        container.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">السلة فارغة حالياً.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map(item => `
+        <div class="glass rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold">${item.name}</div>
+            <div class="text-xs text-emerald-300">${(item.price * item.qty).toFixed(2)} د.ك</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg glass text-sm font-bold">-</button>
+            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+            <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg glass text-sm font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkoutCart() {
+      if (!state.cart.length) return alert('السلة فارغة.');
+      const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      state.orders.unshift({
+        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+        items: state.cart.map(i => `${i.name} (x${i.qty})`).join('، '),
+        total: total.toFixed(2),
+        date: new Date().toLocaleString('ar-KW')
+      });
+      state.cart = [];
+      saveState();
+      renderCart();
+      toggleCart(false);
+      alert('تم تسجيل طلبك بنجاح في متجر look!');
+    }
+
+    function toggleCart(show) {
+      document.getElementById('cart-drawer').classList.toggle('hidden', !show);
+    }
+
+    function openAddModal() {
+      document.getElementById('add-modal').classList.remove('hidden');
+    }
+
+    function closeAddModal() {
+      document.getElementById('add-modal').classList.add('hidden');
+    }
+
+    function addProduct() {
+      const name = document.getElementById('p-name').value.trim();
+      const price = parseFloat(document.getElementById('p-price').value);
+      const category = document.getElementById('p-cat').value;
+      const seller = document.getElementById('p-seller').value.trim() || '@look_member';
+      const desc = document.getElementById('p-desc').value.trim() || 'منتج متاح الآن في متجر look.';
+
+      if (!name || isNaN(price) || price <= 0) {
+        return alert('يرجى إدخال اسم المنتج وسعر صحيح.');
+      }
+
+      state.products.unshift({ id: Date.now(), name, price, category, seller, desc });
+      saveState();
+      renderProducts();
+      closeAddModal();
+      document.getElementById('p-name').value = '';
+      document.getElementById('p-price').value = '';
+      document.getElementById('p-seller').value = '';
+      document.getElementById('p-desc').value = '';
+    }
+
+    function openOwnerModal() {
+      document.getElementById('owner-modal').classList.remove('hidden');
+    }
+
+    function closeOwnerModal() {
+      document.getElementById('owner-modal').classList.add('hidden');
+    }
+
+    function verifyOwnerPin() {
+      const pin = document.getElementById('owner-pin-input').value.trim();
+      if (pin !== OWNER_PIN) return alert('رمز PIN غير صحيح.');
+      document.getElementById('owner-auth').classList.add('hidden');
+      document.getElementById('owner-panel').classList.remove('hidden');
+      renderOwnerPanel();
+    }
+
+    function renderOwnerPanel() {
+      document.getElementById('stat-products').textContent = state.products.length;
+      document.getElementById('stat-orders').textContent = state.orders.length;
+
+      document.getElementById('owner-products-list').innerHTML = state.products.map(p => `
+        <div class="glass rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+          <span class="font-bold truncate">${p.name} — ${Number(p.price).toFixed(2)} د.ك</span>
+          <button onclick="deleteProduct(${p.id})" class="text-rose-300 hover:text-rose-200 font-bold">حذف</button>
+        </div>
+      `).join('');
+
+      document.getElementById('owner-orders-list').innerHTML = state.orders.length
+        ? state.orders.map(o => `
+            <div class="glass rounded-xl p-3 space-y-1">
+              <div class="flex justify-between font-bold text-emerald-300">
+                <span>${o.id}</span>
+                <span>${o.total} د.ك</span>
+              </div>
+              <div class="text-slate-300">${o.items}</div>
+              <div class="text-[11px] text-slate-400">${o.date}</div>
+            </div>
+          `).join('')
+        : `<div class="text-slate-400">لا توجد طلبات حتى الآن.</div>`;
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      saveState();
+      renderProducts();
+      renderOwnerPanel();
+    }
+
+    function resetDemoData() {
+      state.products = [...DEFAULT_PRODUCTS];
+      state.orders = [];
+      saveState();
+      renderProducts();
+      renderOwnerPanel();
+    }
+
+    renderCategories();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
